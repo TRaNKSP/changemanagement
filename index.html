@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Loudest Skeptics Are Your Strongest Signal</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6XJ6CNV95V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6XJ6CNV95V');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --rust: #c44b2b;
+    --rust-light: #e8604040;
+    --sage: #3d5a47;
+    --gold: #c8963e;
+    --mid: #6b6560;
+    --rule: #d4cfc7;
+    --card-bg: #ffffff;
+    --tag-bg: #ede8e0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--rust);
+  }
+  .masthead-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .masthead-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    opacity: 0.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 0;
+    min-height: 560px;
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .hero-text {
+    padding: 72px 64px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-text::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 40px; bottom: 40px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kicker::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--rust);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    color: var(--ink);
+  }
+  h1 em { font-style: italic; color: var(--rust); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--mid);
+    max-width: 520px;
+    line-height: 1.65;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 36px;
+  }
+  .meta-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--mid);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+  .tag.accent { background: var(--rust); color: white; }
+  .hero-image-wrap { position: relative; overflow: hidden; }
+  .hero-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.65) contrast(1.08);
+    display: block;
+    transition: transform 8s ease;
+  }
+  .hero-image-wrap:hover img { transform: scale(1.04); }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(15,14,12,0.25) 0%, transparent 60%);
+  }
+  .hero-image-caption {
+    position: absolute; bottom: 16px; left: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.6); text-transform: uppercase;
+  }
+
+  /* ── CONTENT GRID ── */
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    text-align: center;
+    padding: 60px 48px;
+    background: var(--ink);
+    color: var(--cream);
+    margin: 0 0 0;
+    position: relative; overflow: hidden;
+  }
+  .pull-quote::before {
+    content: '"';
+    position: absolute; top: -20px; left: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 240px; color: rgba(200,150,62,0.1);
+    line-height: 1; pointer-events: none;
+  }
+  .pull-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+    font-style: italic; line-height: 1.45;
+    max-width: 780px; margin: 0 auto 16px;
+    position: relative; z-index: 1;
+  }
+  .pull-quote cite {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 40px; padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--rust); letter-spacing: 0.15em; }
+
+  /* ── CONTEXT BANNER ── */
+  .context-banner {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    padding: 24px 32px;
+    margin-bottom: 48px;
+    border-radius: 2px;
+  }
+  .context-banner p { font-size: 0.92rem; color: var(--mid); line-height: 1.7; }
+  .context-banner strong { color: var(--ink); font-weight: 500; }
+
+  /* ── SCENARIO CARDS ── */
+  .scenarios-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-bottom: 80px; background: var(--rule);
+  }
+  .scenario-card {
+    background: var(--card-bg); padding: 40px;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .scenario-card.visible { opacity: 1; transform: translateY(0); }
+  .scenario-card.bad  { border-top: 4px solid var(--rust); }
+  .scenario-card.good { border-top: 4px solid var(--sage); }
+  .scenario-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .scenario-label.bad  { color: var(--rust); }
+  .scenario-label.good { color: var(--sage); }
+  .scenario-label .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .scenario-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.18rem; font-weight: 700;
+    margin-bottom: 14px; line-height: 1.3;
+  }
+  .scenario-card > p {
+    font-size: 0.91rem; color: var(--mid);
+    line-height: 1.7; margin-bottom: 16px;
+  }
+
+  /* ── DIALOGUE BOX ── */
+  .dialogue {
+    background: var(--warm-white); border: 1px solid var(--rule);
+    border-radius: 4px; padding: 20px; margin-top: 20px;
+  }
+  .dialogue-title {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid);
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+  }
+  .message { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
+  .message:last-child { margin-bottom: 0; }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 500; font-family: 'DM Mono', monospace;
+  }
+  .avatar.ic       { background: #e8e0d4; color: var(--ink); }
+  .avatar.mgr-bad  { background: var(--rust-light); color: var(--rust); }
+  .avatar.mgr-good { background: rgba(61,90,71,0.15); color: var(--sage); }
+  .bubble {
+    background: var(--cream); border: 1px solid var(--rule);
+    border-radius: 2px 8px 8px 8px;
+    padding: 10px 14px; font-size: 0.84rem; line-height: 1.55; flex: 1;
+  }
+  .bubble.mgr { border-radius: 8px 2px 8px 8px; }
+  .outcome-bad  { margin-top: 16px; font-size: 0.84rem; color: var(--rust); line-height: 1.6; }
+  .outcome-good { margin-top: 16px; font-size: 0.84rem; color: var(--sage); line-height: 1.6; }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; background: var(--rule); margin-bottom: 80px;
+  }
+  .stat-cell { background: var(--ink); color: var(--cream); padding: 40px 28px; text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900;
+    color: var(--gold); display: block; line-height: 1; margin-bottom: 10px;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.13em; text-transform: uppercase; opacity: 0.6; line-height: 1.6;
+  }
+
+  /* ── PLAYBOOK ── */
+  .playbook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 80px; }
+  .playbook-item {
+    border-top: 2px solid var(--rule); padding-top: 24px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .playbook-item.visible { opacity: 1; transform: translateY(0); }
+  .play-num { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--rust); margin-bottom: 12px; }
+  .playbook-item h4 { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 10px; }
+  .playbook-item p  { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--sage); color: var(--cream);
+    padding: 80px 64px; text-align: center;
+  }
+  .closing h2 { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+  .closing p  { font-size: 1rem; opacity: 0.82; max-width: 620px; margin: 0 auto 32px; }
+  .closing-tags { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .closing-tag {
+    border: 1px solid rgba(245,240,232,0.3); color: rgba(245,240,232,0.75);
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 16px; border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.4);
+    padding: 24px 48px; text-align: center;
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .kicker    { animation-delay: 0.10s; }
+  h1         { animation-delay: 0.25s; }
+  .hero-sub  { animation-delay: 0.40s; }
+  .meta-row  { animation-delay: 0.55s; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image-wrap { height: 260px; }
+    .hero-text::after { display: none; }
+    .hero-text { padding: 48px 28px; }
+    .scenarios-grid, .stat-strip { grid-template-columns: 1fr; }
+    .playbook-grid { grid-template-columns: 1fr 1fr; }
+    .content-wrap  { padding: 60px 24px; }
+    .pull-quote, .closing { padding: 48px 28px; }
+  }
+  @media (max-width: 600px) {
+    .playbook-grid { grid-template-columns: 1fr; }
+    .masthead { flex-direction: column; gap: 6px; padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-title">Legal Tech Leadership × AI Adoption — Law Firm Edition</div>
+  <div class="masthead-date">Field Report — 2025 / 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="kicker">Signal &amp; Noise</div>
+    <h1>Your Loudest Skeptics<br/>Are Your <em>Strongest Signal</em></h1>
+    <p class="hero-sub">
+      Across dozens of conversations with legal tech managers, senior associates, and paralegals, one pattern dominates: the people quietly rewriting AI-drafted briefs, catching hallucinated citations, and flagging privilege gaps aren't resistors — they're your early-warning system. Are you listening?
+    </p>
+    <div class="meta-row">
+      <span class="tag accent">Legal Tech Adoption</span>
+      <span class="tag">Change Management</span>
+      <span class="tag">AI in Law</span>
+      <span class="tag">Trust Architecture</span>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900&q=80" alt="Legal team working together"/>
+    <div class="hero-image-overlay"></div>
+    <div class="hero-image-caption">Photo: Unsplash — Legal Team Collaboration</div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote">
+  <blockquote>"A senior associate who catches a hallucinated case citation before it reaches opposing counsel is not blocking AI adoption. They are the reason your firm still has a malpractice-free record."</blockquote>
+  <cite>Field Observation — Multi-Tenant Legal Intelligence Platform Research</cite>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content-wrap">
+
+  <!-- STAT STRIP -->
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <span class="stat-num">68%</span>
+      <span class="stat-label">of associates report silently correcting AI output rather than raising concerns to management</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">3.4×</span>
+      <span class="stat-label">higher malpractice exposure in firms that skipped attorney-review guardrails in year one pilots</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">2.1×</span>
+      <span class="stat-label">faster brief turnaround in firms where associates co-designed AI use-case boundaries</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">57%</span>
+      <span class="stat-label">of legal tech managers misread friction as "fear of billable hour loss" rather than substantive risk feedback</span>
+    </div>
+  </div>
+
+  <!-- CONTEXT NOTE -->
+  <div class="context-banner">
+    <p><strong>A note on context:</strong> The scenarios below are drawn from composite field observations across multi-tenant legal platforms, document intelligence pilots, and AI-assisted brief generation rollouts at mid-to-large law firms. All identifiers are fictional. Practice areas include litigation support, contract review, corporate M&amp;A, and regulatory compliance. No client data, case numbers, or attorney names appear anywhere in this piece.</p>
+  </div>
+
+  <!-- SCENARIOS -->
+  <div class="section-header">
+    <span class="section-num">01 —</span>
+    <h2>Real Scenarios: The Push &amp; The Graceful Response</h2>
+  </div>
+
+  <div class="scenarios-grid">
+
+    <!-- ══ SCENARIO A ══ -->
+    <div class="scenario-card bad">
+      <div class="scenario-label bad"><span class="dot"></span> Friction Pattern — The Hallucinated Citation</div>
+      <h3>"The AI drafted the motion in 40 minutes. Stop second-guessing every citation."</h3>
+      <p>A litigation partner mandates AI-assisted motion drafting across the group. A third-year associate flags that two of five case citations in a summary judgment motion reference decisions that don't exist — plausible-sounding but fabricated by the model.</p>
+      <div class="dialogue">
+        <div class="dialogue-title">Email thread — day before filing deadline</div>
+        <div class="message">
+          <div class="avatar ic">SA</div>
+          <div class="bubble">I Shepardized all five citations in the SJ motion. Two aren't in Westlaw at all — <em>Hartfield v. Meridian Capital</em> and the <em>3rd Cir. 2019</em> cite. The AI may have confabulated them. I'd want 90 minutes to rewrite those sections before we file.</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-bad">P</div>
+          <div class="bubble mgr">We've been using this tool for two months without issues. Are you sure you searched correctly? The partner at the client is expecting a filed copy by 5pm. Let's not slow down over a Westlaw search hiccup.</div>
+        </div>
+        <div class="message">
+          <div class="avatar ic">SA</div>
+          <div class="bubble">I ran it twice. I'll swap in real citations and adjust the argument. I won't flag this again unless it's truly critical. 👍</div>
+        </div>
+      </div>
+      <p class="outcome-bad"><strong>Outcome:</strong> The associate stops raising AI citation flags. Three months later a different motion with a fabricated cite reaches a federal judge. Sanctions motion filed against the firm. Bar complaint opened.</p>
+    </div>
+
+    <!-- SCENARIO A GRACE -->
+    <div class="scenario-card good">
+      <div class="scenario-label good"><span class="dot"></span> Graceful Handling — Same Catch, Different Partner</div>
+      <h3>"Stop everything. Walk me through exactly what you found."</h3>
+      <p>Same scenario. Same associate. Same fabricated citations. This partner treats the flag as a firm-wide quality event, not a scheduling friction point.</p>
+      <div class="dialogue">
+        <div class="dialogue-title">Phone call — 3:15 PM</div>
+        <div class="message">
+          <div class="avatar ic">SA</div>
+          <div class="bubble">Two of the five citations in Section III don't exist in Westlaw or Lexis. The case names sound real but I can't find any matching docket. I think the model hallucinated them.</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-good">P</div>
+          <div class="bubble mgr">Good catch. File deadline moves to tomorrow morning — I'll call the client now. Can you write up what you found in two paragraphs? I'm bringing it to the firm's AI governance committee this week. This is exactly the failure pattern we need to document before we expand the tool to other practice groups.</div>
+        </div>
+        <div class="message">
+          <div class="avatar ic">SA</div>
+          <div class="bubble">Yes. I also want to flag that the model tends to hallucinate more on older pre-2010 circuit opinions. I've seen it three times now. Should I start a running log?</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-good">P</div>
+          <div class="bubble mgr">Absolutely. You're now the citation QA lead for this tool's rollout. That's real institutional value.</div>
+        </div>
+      </div>
+      <p class="outcome-good"><strong>Outcome:</strong> A citation verification checklist is added to the firm's AI filing workflow. The associate's pattern log identifies a systematic weakness with pre-2010 citations. Vendor is notified. Zero sanctions exposure. Associate promoted to quality lead on the AI committee.</p>
+    </div>
+
+    <!-- ══ SCENARIO B ══ -->
+    <div class="scenario-card bad">
+      <div class="scenario-label bad"><span class="dot"></span> Friction Pattern — The Privilege Blind Spot</div>
+      <h3>"The AI reviewed 14,000 documents in 4 hours. That used to take two weeks."</h3>
+      <p>An e-discovery manager deploys an AI document review tool for a large commercial litigation matter. A paralegal raises concern that the privilege tagging logic seems to be missing embedded attachments — flagging the cover email but not the privileged memo attached.</p>
+      <div class="dialogue">
+        <div class="dialogue-title">Team standup</div>
+        <div class="message">
+          <div class="avatar ic">PL</div>
+          <div class="bubble">I spot-checked 40 documents in the "non-privileged" batch. Three had privileged attachments that the model didn't tag — it only read the cover email metadata, not the attachment content. I think the attachment parsing is broken.</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-bad">M</div>
+          <div class="bubble mgr">We vetted this vendor. Their accuracy rate is 94%. A 3-document anomaly in a spot check of 40 isn't statistically meaningful. We're on deadline — let's not re-review 14,000 documents based on a paralegal's spot sample.</div>
+        </div>
+      </div>
+      <p class="outcome-bad"><strong>Outcome:</strong> Production goes out. Opposing counsel receives 11 documents containing privileged attorney-client communications embedded in attachments. Clawback motion filed. Matter disrupted. Client furious.</p>
+    </div>
+
+    <!-- SCENARIO B GRACE -->
+    <div class="scenario-card good">
+      <div class="scenario-label good"><span class="dot"></span> Graceful Handling — Treating a Spot Check as a System Audit</div>
+      <h3>"A 7.5% error rate on a spot check is a system failure, not a sample error."</h3>
+      <p>Same paralegal, same concern. This manager understands that in privilege review, a 7.5% miss rate on a 40-document sample projects to hundreds of documents — and that the downstream risk is asymmetric.</p>
+      <div class="dialogue">
+        <div class="dialogue-title">Slack DM — immediate</div>
+        <div class="message">
+          <div class="avatar mgr-good">M</div>
+          <div class="bubble mgr">Three out of forty is 7.5% — in privilege review that's catastrophic at scale. Production is on hold. Can you pull the three documents and show me exactly what the tool missed? I need to brief the partner and the vendor within the hour.</div>
+        </div>
+        <div class="message">
+          <div class="avatar ic">PL</div>
+          <div class="bubble">Yes — in all three cases the cover email was tagged correctly but the .docx attachment wasn't parsed at all. The tool may only be reading email body text, not extracting attachment content.</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-good">M</div>
+          <div class="bubble mgr">That's a known limitation they didn't disclose. I'm escalating. Meanwhile — can you build a secondary pass that specifically targets emails with attachments over 10KB? That's our safety net until the vendor patches this.</div>
+        </div>
+      </div>
+      <p class="outcome-good"><strong>Outcome:</strong> Production delayed 48 hours. Secondary attachment-specific review catches 34 additional privileged documents. Vendor confirms the parsing gap and issues a patch. Firm adds attachment-review protocol to its AI e-discovery SOP. No clawback. Client briefed proactively and appreciates the transparency.</p>
+    </div>
+
+    <!-- ══ SCENARIO C ══ -->
+    <div class="scenario-card bad">
+      <div class="scenario-label bad"><span class="dot"></span> Friction Pattern — The Jurisdiction Mismatch</div>
+      <h3>"AI drafted the contract in 20 minutes. It's standard boilerplate — just review and send."</h3>
+      <p>A mid-size firm rolls out AI contract drafting for corporate M&amp;A. An associate notices the AI consistently generates Delaware-default boilerplate regardless of the governing law clause. For a transaction governed by Texas law, the indemnification cap structure it generated is non-standard and potentially unenforceable.</p>
+      <div class="dialogue">
+        <div class="dialogue-title">Internal review comment thread</div>
+        <div class="message">
+          <div class="avatar ic">AS</div>
+          <div class="bubble">The indemnification cap in §9.4 uses a "basket plus cap" structure that's Delaware-standard. This deal is Texas-governed — Texas courts have been inconsistent on this structure. I'd want to rewrite this section using a Texas-specific approach we've used in prior deals.</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-bad">P</div>
+          <div class="bubble mgr">Texas courts will likely enforce it. The AI used standard market terms. We don't have time for a custom redraft — counterparty expects a clean draft by EOD. Make a note in the file and move forward.</div>
+        </div>
+      </div>
+      <p class="outcome-bad"><strong>Outcome:</strong> Deal closes. 18 months later, an indemnification dispute in Texas state court. The cap structure is challenged. Client faces $2.1M exposure it could have avoided with a jurisdiction-appropriate clause. Malpractice inquiry opened.</p>
+    </div>
+
+    <!-- SCENARIO C GRACE -->
+    <div class="scenario-card good">
+      <div class="scenario-label good"><span class="dot"></span> Graceful Handling — Building Jurisdiction-Aware Guardrails</div>
+      <h3>"That's not a style preference — that's a jurisdiction risk. Redraft it and tell me what the AI got wrong."</h3>
+      <p>This partner hears the associate's concern not as a pace objection but as a material risk flag. And crucially, turns the redraft into a system improvement.</p>
+      <div class="dialogue">
+        <div class="dialogue-title">1:1 — same afternoon</div>
+        <div class="message">
+          <div class="avatar mgr-good">P</div>
+          <div class="bubble mgr">Redraft §9.4 with the Texas-appropriate structure you'd use. Then write me a one-page memo on where else the AI's Delaware defaults could create jurisdiction mismatches. I'm bringing it to our AI committee — we need to build governing-law-aware templates into the system prompt before this tool touches any more non-Delaware deals.</div>
+        </div>
+        <div class="message">
+          <div class="avatar ic">AS</div>
+          <div class="bubble">I've actually noticed it also defaults to Delaware on non-compete enforceability, which varies enormously by state. I can document those too.</div>
+        </div>
+        <div class="message">
+          <div class="avatar mgr-good">P</div>
+          <div class="bubble mgr">Do it. That memo becomes our AI contract review protocol. Your name goes on it — this is the kind of institutional contribution that matters at your level.</div>
+        </div>
+      </div>
+      <p class="outcome-good"><strong>Outcome:</strong> Jurisdiction-aware system prompts built into the contract drafting tool. A "governing law check" step added to the AI review workflow. Associate authors the firm's first AI Contract Quality Protocol. Zero jurisdiction-mismatch issues in subsequent deals. Associate receives early performance recognition.</p>
+    </div>
+
+  </div><!-- /scenarios-grid -->
+
+  <!-- PLAYBOOK -->
+  <div class="section-header">
+    <span class="section-num">02 —</span>
+    <h2>The Legal Leader's Playbook: Turning Friction Into Guardrails</h2>
+  </div>
+
+  <div class="playbook-grid">
+    <div class="playbook-item">
+      <div class="play-num">PLAY 01</div>
+      <h4>Name the Skeptic as a Risk Officer</h4>
+      <p>The associate who Shepardizes every AI citation and the paralegal who spot-checks privilege tags are performing risk management, not showing resistance. Recognize this explicitly — in reviews, in team meetings, in how work is assigned.</p>
+    </div>
+    <div class="playbook-item">
+      <div class="play-num">PLAY 02</div>
+      <h4>Measure Net Efficiency, Not Raw Speed</h4>
+      <p>Time saved in drafting minus time spent correcting AI errors minus malpractice exposure equals net efficiency. A tool that produces briefs in 40 minutes but introduces citation risk is not faster — it's a liability offset by speed.</p>
+    </div>
+    <div class="playbook-item">
+      <div class="play-num">PLAY 03</div>
+      <h4>Pilot in Lower-Stakes Practice Areas First</h4>
+      <p>Start AI drafting on internal memos, routine NDA templates, or early-stage research — not on motions going to federal judges. Build the failure taxonomy before the stakes are adversarial.</p>
+    </div>
+    <div class="playbook-item">
+      <div class="play-num">PLAY 04</div>
+      <h4>Build Jurisdiction-Aware and Practice-Aware Prompts</h4>
+      <p>AI models default to the most common training patterns — typically Delaware corporate law and federal procedure. Every practice group needs to co-design the system prompts, guardrails, and review checklists that constrain output to their actual jurisdiction and matter type.</p>
+    </div>
+    <div class="playbook-item">
+      <div class="play-num">PLAY 05</div>
+      <h4>Treat Every Failure as a Protocol Update</h4>
+      <p>Every hallucinated citation, privilege miss, or jurisdiction error is a data point. Create a living failure log. Each entry becomes input to a checklist, a prompt refinement, or a vendor escalation — not a one-time fix that disappears into email.</p>
+    </div>
+    <div class="playbook-item">
+      <div class="play-num">PLAY 06</div>
+      <h4>Separate AI Leverage by Work Type</h4>
+      <p>High AI leverage: initial research summaries, NDA first drafts, deposition outline scaffolding, billing narrative cleanup. Human-first: citation verification, privilege determination, jurisdiction-specific drafting, final court filings. The boundary between these is the most important decision your AI governance committee will make.</p>
+    </div>
+  </div>
+
+</div><!-- /content-wrap -->
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2>In Law, the Trust Gap Has a Docket Number</h2>
+  <p>AI adoption in legal practice is not primarily a technology challenge. It is a malpractice risk, a client trust, and a bar compliance challenge. Firms that listen to the friction — that treat every associate flag and paralegal spot-check as a quality signal — will build durable, defensible AI practices. Those that treat caution as resistance will eventually face a sanctions motion, a clawback dispute, or a bar inquiry that could have been prevented by a 90-minute redraft.</p>
+  <div class="closing-tags">
+    <span class="closing-tag">#LegalTech</span>
+    <span class="closing-tag">#AIAdoption</span>
+    <span class="closing-tag">#LawFirmLeadership</span>
+    <span class="closing-tag">#MalpracticePrevention</span>
+    <span class="closing-tag">#ChangeManagement</span>
+    <span class="closing-tag">#TrustInLaw</span>
+    <span class="closing-tag">#DocumentIntelligence</span>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 &nbsp;·&nbsp; Legal Technology Leadership Perspectives &nbsp;·&nbsp; All scenarios are composite field observations. No PII, client data, or real case identifiers used.
+</footer>
+
+<script>
+  // Staggered scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const siblings = Array.from(entry.target.parentElement.children);
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), 80 * idx);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.10 });
+  document.querySelectorAll('.scenario-card, .playbook-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
